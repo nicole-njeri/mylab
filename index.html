@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app" aria-label="audio player">
+        <h1 class="title">Audio Player</h1>
+
+        
+        <audio id="audio" preload="metadata" src="audio.mp3"></audio>
+
+        <div class="row">
+            <input id="fileInput" class="fileInput" type="file" accept="audio/*" />
+            <button id="loadBtn" class="btn" type="button">Load audio</button>
+            <span id="status" class="status">Ready</span>
+        </div>
+
+        <div class="seekWrap">
+            <input id="seek" class="seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Seek" />
+            <div class="meta">
+                <span id="time">0:00 / 0:00</span>
+                <span class="small">Loop: <span id="loopState">Off</span> · Speed: <span id="speedState">1×</span></span>
+            </div>
+        </div>
+
+        <div class="row controls">
+            <button id="backward" class="btn" type="button" title="Back 5 seconds">⏪ 5s</button>
+            <button id="playPause" class="btn primary" type="button">Play</button>
+            <button id="forward" class="btn" type="button" title="Forward 5 seconds">⏩ 5s</button>
+            <button id="muteBtn" class="btn" type="button">Mute</button>
+            <button id="loopBtn" class="btn" type="button">Loop</button>
+        </div>
+
+        <div class="row">
+            <label class="field">
+                <span>Volume</span>
+                <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+            </label>
+
+            <label class="field">
+                <span>Speed</span>
+                <select id="speed">
+                    <option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option>
+                    <option value="2">2×</option>
+                </select>
+            </label>
+        </div>
+
+        <p class="keys">
+            Keys: <kbd>Space</kbd> play/pause · <kbd>M</kbd> mute · <kbd>L</kbd> loop · <kbd>←</kbd>/<kbd>→</kbd> skip 5s · <kbd>↑</kbd>/<kbd>↓</kbd> volume
+        </p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
